@@ -48,8 +48,7 @@ pip install -r requirements.txt
 
 ## Configuratie (`.env`)
 
-Kopieer `.env.example` naar `.env` en vul de waarden in. `.env` wordt niet in
-versiebeheer opgenomen.
+Kopieer `.env.example` naar `.env` en vul de waarden in.
 
 | Variabele | Toelichting |
 | --- | --- |
