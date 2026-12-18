@@ -18,6 +18,8 @@ maakt.
 +------------------------+--------------------+-------------------+
 ```
 
+![Alt text](arch_eink.png)
+
 Alle frames hebben een zwarte omlijning. Faalt een bron, dan blijft het
 dashboard bruikbaar en toont het betreffende frame een nette fallback
 (bijv. `Geen bericht van Myra.` of `€ --,--`).
