@@ -1,0 +1,17 @@
+venv/
+__pycache__/
+*.pyc
+.env
+deploy/
+
+# Gegenereerde afbeeldingen
+myra.png
+myra.png.tmp
+demo_myra.png
+
+# Logbestanden
+dashboard.log
+dashboard.log.1
+
+# Rest
+readme_org.md
