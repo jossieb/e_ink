@@ -31,7 +31,7 @@ dashboard bruikbaar en toont het betreffende frame een nette fallback
 | `dashboard.py` | Hoofdscript: bronnen ophalen, renderen, PNG wegschrijven, aflevering verifiëren |
 | `config.py` | Leest instellingen en credentials uit `.env` (python-dotenv) |
 | `weather.py` | Weer via Weerlive v2 (`liveweer[0]`: `temp`, `samenv`, `image`) |
-| `myra.py` | Bericht via `POST /api/verras_me` met Bearer-token (veld `bericht`) |
+| `myra.py` | Dit onderdeel is specifiek voor mijn toepassing, mooie plek om jouw eigen API te implementeren |
 | `agenda.py` | Agenda's via Home Assistant (calendar-API) of CalDAV (`import caldav`), recurrences uitgeklapt |
 | `energy.py` | Tibber GraphQL (`priceInfo.current` + gemiddelde komende 4 uur) en P1-meter (`active_power_w`) |
 | `icons.py` | Zelfgetekende 1-bits weersymbolen (geen externe bestanden) |
