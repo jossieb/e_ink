@@ -77,82 +77,25 @@ python dashboard.py --log-file dashboard.log
 
 ### Windows (Taakplanner, aangemaakt)
 
-De taak `Myra e-ink dashboard` draait elke 15 minuten met `pythonw.exe`
+De taak `e-ink dashboard` draait elke 15 minuten met `pythonw.exe`
 (geen consolevenster) en logt naar `dashboard.log`:
 
 ```bat
-schtasks /Query /TN "Myra e-ink dashboard" /FO LIST
-schtasks /Run   /TN "Myra e-ink dashboard"
-schtasks /Delete /TN "Myra e-ink dashboard" /F
+schtasks /Query /TN "e-ink dashboard" /FO LIST
+schtasks /Run   /TN "e-ink dashboard"
+schtasks /Delete /TN "e-ink dashboard" /F
 ```
 
 Opnieuw aanmaken kan met:
 
 ```bat
-schtasks /Create /TN "Myra e-ink dashboard" /SC MINUTE /MO 15 /F ^
-  /TR "\"C:\Users\jvdhn\Projecten\e_ink\venv\Scripts\pythonw.exe\" \"C:\Users\jvdhn\Projecten\e_ink\dashboard.py\""
+schtasks /Create /TN "e-ink dashboard" /SC MINUTE /MO 15 /F ^
+  /TR "\"...\e_ink\venv\Scripts\pythonw.exe\" \"...\e_ink\dashboard.py\""
 ```
 
 De taak draait onder de huidige gebruiker zolang die is ingelogd. Het
 e-ink scherm haalt de afbeelding nu elk uur op; het dashboard wordt dus
 hooguit vier keer per uur vernieuwd tussen twee schermverversingen.
 
-### Raspberry Pi (cron of systemd)
 
-Cron-regel (`crontab -e`):
 
-```cron
-*/15 * * * * /home/pi/e_ink/venv/bin/python /home/pi/e_ink/dashboard.py
-```
-
-Of gebruik de meegeleverde systemd-units in `deploy/` (pas `User` en paden
-aan):
-
-```bash
-sudo cp deploy/myra-dashboard.service deploy/myra-dashboard.timer /etc/systemd/system/
-sudo systemctl daemon-reload
-sudo systemctl enable --now myra-dashboard.timer
-systemctl list-timers myra-dashboard.timer
-```
-
-## Verhuizen naar een Raspberry Pi
-
-Het script is platformonafhankelijk gemaakt; alleen de omgeving en een paar
-`.env`-waarden verschillen:
-
-1. **Kopieer het project** zonder `venv/` (bijv. via git of `scp`) naar
-   `/home/pi/e_ink`.
-2. **Installeer afhankelijkheden**:
-   ```bash
-   sudo apt update
-   sudo apt install -y python3-venv fonts-dejavu-core
-   cd /home/pi/e_ink
-   python3 -m venv venv
-   . venv/bin/activate
-   pip install -r requirements.txt
-   ```
-   `fonts-dejavu-core` levert `DejaVuSans-Bold.ttf`; `render.py` zoekt naast
-   Windows-fonts ook in `/usr/share/fonts/truetype/dejavu` en
-   `.../liberation`. Als `pip install` voor Pillow of lxml geen wheel heeft op
-   jouw Pi-OS, installeer dan `sudo apt install python3-pil python3-lxml`.
-3. **Pas `.env` aan** voor de Pi:
-   - `OUTPUT_PATH`: pad naar de geserveerde `static/e_ink/myra.png` op de Pi
-     (of een koppeling naar de webserver-map); relatief pad mag ook.
-   - `SERVE_URL`: `http://<ip-van-de-webserver>:5050/static/e_ink/myra.png`.
-   - `HOME_ASSISTANT_URL`, `MYRA_URL`, `P1_URL`: pas IP-adressen aan als die
-     veranderen (Myra en HA draaien op vaste hosts in het LAN).
-   - `LOG_FILE=dashboard.log` werkt op beide systemen (relatief aan projectmap).
-4. **Testen**: `venv/bin/python dashboard.py --no-publish` en daarna zonder
-   `--no-publish`.
-5. **Inplannen**: cron-regel of systemd-timer hierboven.
-
-`zoneinfo` gebruikt op de Pi de systeemtijdzone-database (`/usr/share/zoneinfo`,
-standaard aanwezig op Raspberry Pi OS). Het script rekent intern altijd in
-`Europe/Amsterdam`.
-
-## Uitvoer controleren
-
-De PNG is 800x480 pixels, PIL-mode `1` en PNG-bitdiepte 1 (alleen zwart en
-wit). `demo_myra.png` is een voorbeeldweergave van de layout met voorbeelddata.
-Het logbestand `dashboard.log` toont per run de tijd, eventuele
-bronwaarschuwingen en of de aflevering op `SERVE_URL` is geverifieerd.
